@@ -17,19 +17,17 @@ class StudentProfile extends StatelessWidget{
     home:Scaffold(
     backgroundColor: Colors.white,
       appBar:AppBar(
-       title:const Center(child:
-         Text("Student Profile")), 
-        backgroundColor:Colors.yellow
-        )
-        ,
+       title: Text("Student Profile"), 
+         backgroundColor:Colors.yellow,
+          centerTitle: true,
+      ),
       body: const Center(
         child:Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
           Text('Kritsada Beapthong',style:(TextStyle(
-            fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.bold,
           fontSize:24
-
         ))),
           Text('673040614-4',style:(
           TextStyle(
