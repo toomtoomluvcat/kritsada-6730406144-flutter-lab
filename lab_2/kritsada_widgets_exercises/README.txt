@@ -18,8 +18,10 @@ PROBLEM 1 - STUDENT PROFILE
 
 PROBLEM 2 - QUOTE CARD
 - Kept the GitHub version as the base for lib/main_quote_card.dart.
-- Added const to the outer padding and switched to the material_ui import used
-  by this project.
+- Added const to the outer padding and kept the Material import recommended by
+  the installed Flutter SDK analyzer.
+- Kept the author Row at its natural height so the Expanded image uses the
+  flexible space above it.
 - Added the required AI Help Note, author/date documentation, and comments for
   the image constraints, asset registration, and author row.
 
@@ -27,6 +29,8 @@ PROBLEM 3 - STYLED CONTAINER
 - Added lib/main_quote_container_card.dart with the QuoteContainerCard class.
 - Wrapped the author Row in a Container with symmetric margin, padding, and a
   BoxDecoration containing a background color, border, and rounded corners.
+- Kept the card at its natural height so the Expanded image uses the flexible
+  space above it.
 - Added the required AI Help Note, author/date documentation, and comments for
   the layout and styling.
 
@@ -40,5 +44,7 @@ VERIFICATION
 - Flutter analyzer reported no issues for the three lab files.
 - Web builds succeeded for Problem 1, Problem 2, and Problem 3.
 - Problem 1's screenshot still needs to be captured at outputs/lab2/
-  614-4-name-app.png.
+  6144-name-app.png. Problem 2 and Problem 3 screenshots are currently at
+  outputs/lab2/6144-img-name-app.png and outputs/lab2/6144-box-name-app.png;
+  recapture them to show the final source after the layout adjustment.
 - This file records the changes included in the post-review version.

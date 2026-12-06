@@ -66,46 +66,46 @@ class QuoteContainerCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(
-                  child: Center(
-                    // Problem 3 adds a card around the author row. Margin is
-                    // outside the border; padding is the space inside the border.
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        vertical: 4,
-                        horizontal: 4,
-                      ),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.pink[200],
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.pink, width: 2),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Keep each name part separate; SizedBox below controls their gap.
-                          // ผมสาบานได้เลยว่าเจ้าเหมียวนี่มีตัวตนอยู่จริง และมันน่ารักมากกกก
-                          Text(
-                            'Dave',
-                            style: TextStyle(
-                              color: Colors.pink,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
+                // The card sizes to its contents, leaving the remaining flexible
+                // space to the image above.
+                Center(
+                  // Problem 3 adds a card around the author row. Margin is
+                  // outside the border; padding is the space inside the border.
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(
+                      vertical: 4,
+                      horizontal: 4,
+                    ),
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.pink[200],
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.pink, width: 2),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Keep each name part separate; SizedBox below controls their gap.
+                        // ผมสาบานได้เลยว่าเจ้าเหมียวนี่มีตัวตนอยู่จริง และมันน่ารักมากกกก
+                        Text(
+                          'Dave',
+                          style: TextStyle(
+                            color: Colors.pink,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
                           ),
-                          SizedBox(width: 12),
-                          Text(
-                            'The Magical Cheese Wizard',
-                            style: TextStyle(
-                              color: Colors.pink,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        ),
+                        SizedBox(width: 12),
+                        Text(
+                          'The Magical Cheese Wizard',
+                          style: TextStyle(
+                            color: Colors.pink,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

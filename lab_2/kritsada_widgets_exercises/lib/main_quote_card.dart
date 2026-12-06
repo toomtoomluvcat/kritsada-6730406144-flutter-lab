@@ -65,32 +65,32 @@ class QuoteCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // Keep each name part separate so it can be styled independently.
-                      // SizedBox below controls the gap between the two values.
-                      // ผมสาบานได้เลยว่าเจ้าเหมียวนี่มีตัวตนอยู่จริง และมันน่ารักมากกกก
-                      const Text(
-                        "Dave",
-                        style: TextStyle(
-                          color: Colors.pink,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
+                // The author row uses only its content height so the image above
+                // receives the remaining flexible space.
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Keep each name part separate so it can be styled independently.
+                    // SizedBox below controls the gap between the two values.
+                    // ผมสาบานได้เลยว่าเจ้าเหมียวนี่มีตัวตนอยู่จริง และมันน่ารักมากกกก
+                    Text(
+                      "Dave",
+                      style: TextStyle(
+                        color: Colors.pink,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
-                      const SizedBox(width: 12),
-                      const Text(
-                        "The Magical Cheese Wizard",
-                        style: TextStyle(
-                          color: Colors.pink,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    ),
+                    SizedBox(width: 12),
+                    Text(
+                      "The Magical Cheese Wizard",
+                      style: TextStyle(
+                        color: Colors.pink,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),
