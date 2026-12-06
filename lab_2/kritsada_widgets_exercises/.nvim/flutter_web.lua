@@ -85,7 +85,7 @@ local function run_flutter_web()
   vim.cmd("botright 12new")
   terminal_buf = vim.api.nvim_get_current_buf()
 
-  local ok, job = pcall(vim.fn.termopen, { "flutter", "run", "-d", "chrome", "-t", "lib/mobile.dart" }, {
+  local ok, job = pcall(vim.fn.termopen, { "flutter", "run", "-d", "chrome", "-t", "lib/main_student_profile.dart" }, {
     cwd = project_root,
     on_exit = function(exited_job)
       vim.schedule(function()

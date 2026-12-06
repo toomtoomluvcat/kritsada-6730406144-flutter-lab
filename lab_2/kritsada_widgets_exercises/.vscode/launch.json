@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Problem 1 - Student Profile",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_student_profile.dart",
+      "deviceId": "chrome",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Problem 2 - Quote Card",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_quote_card.dart",
+      "deviceId": "chrome",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Problem 3 - Quote Container Card",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_quote_container_card.dart",
+      "deviceId": "chrome",
+      "flutterMode": "debug"
+    }
+  ]
+}
