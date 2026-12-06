@@ -83,7 +83,7 @@ class QuoteCard extends StatelessWidget {
                     ),
                     SizedBox(width: 12),
                     Text(
-                      "The Magical Cheese Wizard",
+                      "Wizard",
                       style: TextStyle(
                         color: Colors.pink,
                         fontSize: 24,

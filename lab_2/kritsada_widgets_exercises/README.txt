@@ -22,6 +22,7 @@ PROBLEM 2 - QUOTE CARD
   the installed Flutter SDK analyzer.
 - Kept the author Row at its natural height so the Expanded image uses the
   flexible space above it.
+- Displayed the author's first name and surname in separate Text widgets.
 - Added the required AI Help Note, author/date documentation, and comments for
   the image constraints, asset registration, and author row.
 
@@ -31,6 +32,8 @@ PROBLEM 3 - STYLED CONTAINER
   BoxDecoration containing a background color, border, and rounded corners.
 - Kept the card at its natural height so the Expanded image uses the flexible
   space above it.
+- Kept the author's first name and surname in separate Text widgets inside
+  the Container.
 - Added the required AI Help Note, author/date documentation, and comments for
   the layout and styling.
 
@@ -46,5 +49,6 @@ VERIFICATION
 - Problem 1's screenshot still needs to be captured at outputs/lab2/
   6144-name-app.png. Problem 2 and Problem 3 screenshots are currently at
   outputs/lab2/6144-img-name-app.png and outputs/lab2/6144-box-name-app.png;
-  recapture them to show the final source after the layout adjustment.
+  recapture them to show the final source after the layout and author-name
+  adjustments.
 - This file records the changes included in the post-review version.
