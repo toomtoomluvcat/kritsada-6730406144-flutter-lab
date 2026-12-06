@@ -13,7 +13,7 @@
 // me understand those differences.
 // ============================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Run this file with `flutter run -t lib/main_quote_card.dart` for Problem 2.
 void main() {
