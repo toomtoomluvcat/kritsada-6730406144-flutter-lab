@@ -20,8 +20,7 @@ class PetCard extends StatelessWidget {
         ),
         Container(
           width: 120,
-
-          padding: EdgeInsets.symmetric(vertical: 8),
+          // padding: EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
             color:  Colors.pink[200],
             borderRadius: BorderRadius.vertical(bottom: Radius.circular(8)),

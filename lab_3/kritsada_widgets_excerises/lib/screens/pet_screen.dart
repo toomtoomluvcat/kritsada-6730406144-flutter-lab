@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'pet_card.dart';
+import '../components/pet_card.dart';
 
 class PetScreen extends StatelessWidget {
   const PetScreen({super.key});

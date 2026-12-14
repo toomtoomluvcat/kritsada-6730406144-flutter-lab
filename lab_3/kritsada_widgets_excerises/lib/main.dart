@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'pet_screen.dart';
+import 'screens/pet_screen.dart';
 
 void main() {
   runApp(PetGallery());
