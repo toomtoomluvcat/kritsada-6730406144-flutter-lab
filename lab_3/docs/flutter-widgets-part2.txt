@@ -1,0 +1,389 @@
+Flutter Widgets (Part 2)
+Mobile Application Development
+
+What is a Widget?
+Basic building blocks
+Everything on the screen is a widget: a button, a text field, a Row, a Column, even Padding
+You build new widgets by combining existing ones (composition)
+Immutable and declarative
+A widget is immutable: its properties cannot change after it is created
+To change the UI, Flutter creates a new widget with new values
+Declarative: you describe what the UI should look like for the current state, and Flutter updates the screen
+Imperative (not Flutter): you change the UI step by step by hand
+
+Two Primary Types of Widgets
+Flutter employs a reactive style of UI programming
+There are two primary types of widgets
+StatelessWidget: has no internal state that changes (this lecture)
+StatefulWidget: keeps state that can change, e.g., a counter or a checkbox (next lecture)
+
+What is a StatelessWidget?
+A StatelessWidget has no mutable state
+In simpler terms, a stateless widget does not change over time
+Stateless widgets are perfect for rendering static content on the screen
+For example, a text label, an icon, or a logo
+
+
+Widgets: basic building blocks
+Widgets are the basic building blocks of a Flutter app
+Each one is an immutable declaration of an aspect of the user interface, and they can take on many tasks
+Structural widgets (e.g., a button or menu)
+Stylistic widgets that propagate a font or color scheme (e.g., a font or color scheme)
+Layout-related widgets (e.g., Padding)
+You can also compose new widgets from existing widgets, so the combinations are endless
+
+Container Widget
+
+Add width and height
+The Container ignores width/height here because its parent passes tight constraint (the full screen size), so the Container  must fill the screen
+
+Parent of the Container widget
+MaterialApp is the parent of Container
+The Container is forced to take the parent’s size
+Change the parent of the Container to a Center widget
+With Center as the parent, the Container uses its own width and height
+
+   	Solution: Making Container Respect Size
+Problem: 
+Container ignores width/height when parent forces it to fill space 
+Solution: Wrap with Center widget 
+Center widget allows its child to be smaller than the parent 
+Without Center, the screen (parent) forces Container to fill all space
+
+Solution: Wrapping with the Center Widget
+
+Margin vs Padding
+Margin: space outside the widget’s border, separating it from neighboring widgets
+Use Margin for external separation between elements
+Padding: space inside the widget’s border, between the border and its child (eg., text inside a button)
+Use Padding for internal 'breathability' (e.g., text inside a button)
+
+
+    Adding Margin with EdgeInsets.all
+
+What is ClipRRect?
+ClipRRect is a widget that clips its child widget to a rounded rectangle shape
+"RRect" stands for "Rounded Rectangle"
+It creates smooth, rounded corners by clipping any content that extends beyond the rounded shape
+Works with any child widget: images, containers, columns, or custom widgets
+Non-destructive: doesn't modify the child widget, just clips what's visible
+
+
+Why Do We Need ClipRRect?
+Professional appearance: Rounded corners create modern, polished UI designs
+Image styling: Display profile pictures, thumbnails, or photo galleries with rounded edges
+Consistent design: Match Material Design and iOS design guidelines
+Visual hierarchy: Soften sharp corners to create more approachable, user-friendly interfaces
+Container enhancement: BoxDecoration.boderRadius rounds only the background; use ClipRRect to also clip the child (e.g., an image)
+
+
+Sample Code and Output
+Rounding All Corners (Top Only)
+BorderRadius.circular() creates equal radius on all four corners
+Common values: 8.0 (subtle), 16.0 (moderate), 24.0 (prominent)
+Higher values create more pronounced rounding
+fit: BoxFit.cover fills the clipped area (the image may be cropped)
+
+Sample Code and Output
+BorderRadius.only() allows different radius for each corner
+BorderRadius.vertical(top: Radius.circular(16)) rounds only the top corners use bottom: for the bottom corners 
+Useful for card headers, bottom sheets, or top sections
+Only top corners are rounded; bottom corners remain sharp
+
+
+Setting Text Style
+
+The Initial App
+
+Adding DecoratedBox
+
+Padding around the text
+
+Composition
+This process of putting widgets together is what we call “composition”
+In this example, we combine simple widgets, each of which handles one particular job: Padding pads things, DecoratedBox decorates a box, and so on
+
+Using Column widget
+Now, let’s say we want to add two more animal names 
+
+
+Adding SizedBox
+
+Repeated code
+A lot of repeated code (boilerplate) in these three name boxes
+Wouldn’t it be great if we could make our own widget that takes a name and handles the details?
+We could make a StatelessWidget and call it PetName
+A stateless widget describes part of the UI by returning only other widgets from its build() method, and has no mutable state to track
+A mutable state is a property that changes over time, such as a text box containing a string that the user updates
+
+Class PetName
+
+Widget Trees and Element Trees 
+Widget tree: the configuration you write in build(). Widgets are immutable and lightweight, so they are recreated on every rebuild
+Element tree: what Flutter creates from the widget tree. Each element is a long-lived instance that keeps the widget’s place in the tree and links it to the screen
+
+Sample Widget with Parameters (1/4)
+
+Sample Widget with Parameters (2/4)
+Reasons for using final in Flutter widget parameter declarations:
+Immutability: Ensures widget properties can't be changed after initialization, maintaining Flutter's core design principle of immutable widgets
+Performance: Required for const: a const constructor needs all fields to be final
+Error Prevention: Catches accidental parameter modifications at compile-time rather than runtime, making code more reliable
+
+
+Sample Widget with Parameters (3/4)
+The required keyword helps catch errors at compile-time rather than runtime - if someone tries to use the widget without providing required parameters, they'll get an error immediately.
+Default values (like fontSize = 24.0) work similarly to Python's default parameters, providing sensible defaults while allowing customization. Default values must be compile-time constants
+A const constructor lets you create the widget with const; const instances with the same constant arguments share one instance, so Flutter can skip rebuilding that subtree
+
+
+Sample Widget with Parameters (4/4)
+
+Code Organization: Using Directory
+The CustomGreeting widget should be placed in a  separated directory, such as components directory,  for two key reasons:
+Reusability: It's a component that can be used across multiple screens, like a building block similar to Text or Container widgets
+Separation of concerns: Screens directory is for full pages/views that combine multiple widgets, not for individual UI components like CustomGreeting
+
+
+Code Organization (1/3)
+Project Structure:
+lib/
+main.dart
+screens/
+components/
+models/
+services/
+utils/
+
+
+The directory screens/
+Screens are widgets that represent full pages (Scaffolds) and coordinate the state of the page
+Think of these as the different "views" users can navigate between. 
+Each screen typically combines multiple smaller widgets to create a complete UI.
+
+The directory components/
+Contains reusable, single-purpose components.
+They should not know about the logic of the full page 
+These are like building blocks that you can combine to create screens. 
+Components are widget classes that encapsulate one piece of UI.
+
+The directory models/
+This directory contains data models that represent the structure of your application's data
+This is similar to how you might create classes in Python to represent data structures. 
+In Flutter, these classes often include methods to convert to/from JSON for API communication.
+
+The directory services/
+This directory contains classes that handle external services like API calls, database operations, or any other external interactions. 
+This is similar to how you might use requests or SQLAlchemy in Python for external services.
+
+The directory utils/
+This directory contains utility functions and constants that are used across your app
+These are similar to Python helper functions that you might put in a utils.py file.
+
+Code Organization (2/3)
+Widget Organization:
+One widget per file
+Meaningful file names
+Group related widgets
+Shared widgets in components/
+Keep widgets focused and single-purpose
+
+
+
+
+Code Organization (3/3)
+Best Practices:
+Follow naming conventions
+Use proper file organization
+Maintain widget independence
+Widget independence means creating widgets that are self-contained and minimally dependent on other parts of your app 
+Think of it like building with LEGO blocks - each piece should work on its own and be easily combined with others.
+
+
+Tight Coupling
+This widget cannot be reused because it relies on a specific global variable
+
+Key principles for maintaining widget independence (1/2)
+Use Parameters Instead of Global State
+
+Key principles for maintaining widget independence (2/2)
+Keep Styles Flexible
+Support Theme Customization
+
+File names and widget class names
+File names: 
+snake_case (pet_card.dart) 
+
+Class names: 
+UpperCamelCaes (PetCard)
+
+Creating directories in lib (1/2) 
+In Visual Studio Code, right-click lib, click New Folder…
+
+
+
+Creating directories in lib (2/2)
+In Android Studio, right click  lib, click New, click Directory
+
+
+
+Exercise 1 (1/4)
+In a Flutter project named <your-name>_widgets_exercises, develop a Flutter application (main_pet_gallery.dart)
+In the lib folder, create two directories: screens and components
+Create file pets_screen.dart in directory screens
+Create file pet_card.dart in directory components
+In file pet_card.dart
+Create a stateless widget class PetCard
+PetCard takes two required parameters: name and image URL 
+Use it four times in class PetsScreen (Bird, Dog, Cat, Rabbit)
+For each pet, pet name is displayed below the pet image
+Pet name has background color with text color that is well contrasted, rounded bottom corners
+Pet image has rounded top corners (use ClipRRect)
+Image size: 120×120 logical pixels, label width: 120 logical pixels
+
+Exercise 1 (2/4)
+In file pets_screen.dart
+Create a stateless widget class PetsScreen
+Return a Scaffold (not MaterialApp)
+Use Column with 2 Rows to create a 2×2 grid layout
+Both rows: use mainAxisAlignment.spaceEvenly. Alternatively, use Expanded and wrap each PetCard with Center insided Expanded
+Hint: use MainAxisAlignment.spaceAround on the Column (space between rows is twice the space at the top and the bottom)
+In file main_pet_gallery.dart
+Place MaterialApp in the main() function
+Set home: const PetsScreen()
+
+
+Exercise 1 (3/4)
+In the lib folder, create file main_pet_gallery.dart
+MaterialApp should only appear once at the root
+A nested MateriApp creates its own Navigator, Theme, and MediaQuery, so routes and theme from the root app won’t apply inside it 
+
+Exercise 1 (4/4)
+Create file pets_screen.dart to create class PetsScreen  
+Create file pet_card.dart to create class PetCard  
+
+Custom Widgets
+In Flutter, a custom widget refers to a user-defined widget that encapsulates a specific set of functionalities or visual representations
+Custom widgets are the building blocks of a Flutter application. They allow developers to create reusable UI components that can be used throughout the application
+If you're switching from React Native, you can think about custom widgets as custom React components. And what we call props in React are called parameters in Flutter.
+
+
+Why Use Custom Widgets? (1/2)
+Custom widgets help you encapsulate complex UI elements. They also promote code re-usability and enhance the maintainability of your Flutter applications.
+There are a number of reasons to build custom widgets in Flutter
+Code Reusability
+Once created, custom widgets can be used multiple times throughout the application, reducing code duplication and promoting a modular development approach
+
+
+Why Use Custom Widgets? (2/2)
+Maintainability
+By encapsulating specific functionality or visual representation, custom widgets make it easier to locate, modify, and debug code related to a particular UI component
+Consistent UI
+They also enable developers to define a consistent and unified UI design across their application
+Abstraction
+Custom widgets provide a level of abstraction that hides the implementation details and complexity of a particular UI element.
+
+
+
+Why Use const and key in the Constructor?
+The constructor const MyApp({super.key}); serves two key purposes:
+Performance: The const keyword allows Flutter to reuse widget instances rather than creating new ones when nothing has changed, optimizing memory and performance
+Widget Identification: {super.key} forwards an optional Key to the Widget base class; keys matter mainly when widgets of the same type are reordered, added, or removed (e.g., in lists)
+
+
+Custom Font Family: Overview
+
+Custom Font Family: Result 
+
+Go to https://fonts.google.com
+Choose the font family that you like and download it
+
+
+Create a fonts directory
+Create a fonts/ directory at the project root (same level as lib/ and pubspec.yaml)
+
+Select fonts that you want to use
+Paste the font files that you downloaded into the fonts directory
+
+
+View Font Properties
+
+Edit file pubspec.yaml
+pubspec.yaml: file containing information about project dependencies and metadata
+Indent fonts: with 2 spaces under flutter:" / "Stop and re-run the app; hot reload does not load new fonts
+
+Specify font family in TextStyle
+
+Default fonts
+The default fonts depend on the operating system
+Android uses the Roboto font.
+iOS uses the San Francisco font  
+To get the current font family
+DefaultTextStyle.of(context).style.fontFamily
+Limit your app to 1 or 2 font families
+Consistent typography builds trust and looks professional
+
+
+
+Exercise 2 (1/2)
+In your existing Flutter project <your-name>_widgets_exercises, create a new application entry point file named main_custom_font.dart in the lib/ directory
+Create a reusable widget class named CustomFont in a file called custom_font.dart inside the lib/components/ directory
+Widget Requirements:
+CustomFont accepts one required parameter: text (String) and optional parameters 
+Optional parameters: fontFamily (String?, defaults to null = system font), fontSize (double, default 24.0), fontWeight (FontWeight, default FontWeight.normal)" / "…a Text widget centered inside the box
+CustomFont has external spacing (margin) with a value of at least 20.0, a background color and rounded corners (radius between 12.0-16.0),  internal spacing (padding) with a value of at least 16.0, a Text widget at the center displaying the text parameter with custom styling using fontFamily, fontSize, and fontWeight
+Choose text and background colors with good contrast for readability
+
+Exercise 2 (2/2)
+
+
+
+
+Conclusions
+Container Widget 
+Use padding for internal spacing, margin for external spacing, and wrap with Center to respect width/height
+Custom Widgets 
+Build reusable StatelessWidget components with required and optional parameters for flexibility
+Code Organization 
+Structure your project with components/ for reusable widgets and screens/ for full pages
+Widget Composition 
+Combine simple widgets (Container, Padding, ClipRRect) to create complex UI elements
+File Naming 
+Use snake_case for files, PascalCase for classes,  
+Custom Fonts
+Add font files, declare them in pubspec.yaml, set fontFamily in TextStyle
+
+
+References (1/4)
+https://docs.flutter.dev/ui
+https://docs.flutter.dev/ui/widgets/basics
+https://docs.flutter.dev/ui/layout
+https://docs.flutter.dev/ui/layout/constraints
+https://docs.flutter.dev/cookbook/design/fonts
+https://flutter.dev/blog/how-to-create-stateless-widgets
+https://dart.dev/effective-dart/style
+
+References (2/4)
+https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html
+https://api.flutter.dev/flutter/widgets/Container-class.html
+https://api.flutter.dev/flutter/widgets/DecoratedBox-class.html
+https://api.flutter.dev/flutter/widgets/ClipRRect-class.html
+https://api.flutter.dev/flutter/painting/BorderRadius-class.html
+https://api.flutter.dev/flutter/painting/TextStyle-class.html
+https://api.flutter.dev/flutter/widgets/Expanded-class.html
+
+References (3/4)
+https://api.flutter.dev/flutter/material/MaterialApp-class.html
+https://api.flutter.dev/flutter/material/Scaffold-class.html
+https://stackoverflow.com/questions/50162294/how-do-i-add-margins-to-my-widget-understanding-the-effect-of-edgeinsets
+https://www.woolha.com/tutorials/flutter-display-and-adjust-images-from-assets
+https://fonts.google.com
+https://claude.ai
+https://gemini.google.com
+
+References (4/4)
+https://www.youtube.com/watch?v=riHDBEfTT2I&t=177s
+https://www.youtube.com/watch?v=h2U7S-3_rPc
+https://www.youtube.com/watch?v=Lf9DwdVbBuM
+https://www.youtube.com/watch?v=W-0eeS97xV4
+https://www.youtube.com/watch?v=ElZSoFCYmtw
