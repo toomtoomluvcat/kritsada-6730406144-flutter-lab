@@ -1,0 +1,254 @@
+﻿Lab 3: Custom Widgets
+Due: Dec 16, 2026 | Total: 10 points (Part A Lab Core: 5, Part B Homework: 5)
+Objectives
+After completing this lab, you will be able to:
+* Split a Flutter app into files under lib/screens, lib/components and lib/models, and import them with relative paths
+* Create reusable StatelessWidget classes that take positional, required named and optional named parameters with default values
+* Load images from the network with Image.network and clip them with ClipRRect and BorderRadius
+* Add a custom font to a project through pubspec.yaml and apply it with TextStyle
+* Create a data model class and pass model objects to a widget instead of separate values
+Points Distribution
+This lab has two parts with equal points, matching the course syllabus weights (Lab Core Check 10%, AI-Agent Exercises 10%).
+Part
+	Problems
+	Points
+	When
+	A. Lab Core
+	Problem 1: Pet Gallery App
+	5
+	Checked in class during the lab session
+	B. Homework (AI-Agent Exercises)
+	Problem 2: Custom Font Display (2) + Problem 3: Data Model (1.5) + AI Help Note (1.5)
+	5
+	Due December 15, 2026
+	Total
+	
+
+	10
+	
+
+	Lab Core Check: you will explain your Problem 1 code in class. If you cannot explain a part of it, you may lose points for that part, whether or not you used AI.
+In both parts, write the code yourself first. Use AI only when you are stuck or want to check your work (see Part B: AI Help Note and Commit History).
+All problems in this lab go in the Flutter project you created in Lab 2: <your-name>_widgets_exercises. Place all screenshots in outputs/lab3 of your <your-name>-<your-id>-flutter-labs repository.
+Problem 1 (Lab Core): Pet Gallery App (5 points)
+Create a 2×2 grid of pet cards (Bird, Dog, Cat, Rabbit) built from one reusable PetCard widget. Each card has a 120×120 px image with rounded top corners and a pink label with rounded bottom corners.
+Project Structure
+lib/
+├── main_pet_gallery.dart       # Entry point
+├── screens/
+│   └── pets_screen.dart        # Main screen
+└── components/
+   └── pet_card.dart           # Reusable card widget
+Requirements
+PetCard widget (lib/components/pet_card.dart)
+1. Create a StatelessWidget class named PetCard
+2. Accept two positional parameters: name and imgUrl (both String), plus super.key as a named parameter
+3. Widget tree: Column → ClipRRect (with Image.network) + Container (with Text). The image is above the name
+4. Image: 120×120 px, fit: BoxFit.cover
+5. Rounded top corners: ClipRRect with BorderRadius.vertical(top: Radius.circular(16))
+6. Label Container: width 120, color Colors.pinkAccent, rounded bottom corners (BorderRadius.vertical(bottom: ...)), padding EdgeInsets.all(8)
+7. Label text: white, centered, fontSize 20, fontWeight FontWeight.w600
+PetsScreen (lib/screens/pets_screen.dart)
+8. Create a StatelessWidget class named PetsScreen that returns a Scaffold (not MaterialApp)
+9. Import the card with a relative path: import '../components/pet_card.dart';
+10. AppBar title: "<Your first name>'s Pets" (e.g., "Manee's Pets")
+11. Body: Center → Column with 2 Rows; each Row holds 2 PetCards, each wrapped in Expanded
+12. Column: mainAxisAlignment: MainAxisAlignment.spaceAround. Rows: mainAxisAlignment: MainAxisAlignment.center
+Entry point (lib/main_pet_gallery.dart)
+13. main() runs a MaterialApp with home: const PetsScreen(). Run it with: flutter run -t lib/main_pet_gallery.dart
+14. Remove the Debug banner (debugShowCheckedModeBanner: false)
+15. Use const constructors where possible
+Pet image URLs
+Bird:   https://ichef.bbci.co.uk/news/976/cpsprodpb/67CF/production/_108857562_mediaitem108857561.jpg
+Dog:    https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/dog-puppy-on-garden-royalty-free-image-1586966191.jpg
+Cat:    https://cdn.pixabay.com/photo/2014/04/13/20/49/cat-323262_960_720.jpg
+Rabbit: https://cdn.pixabay.com/photo/2019/09/19/06/09/peter-rabbit-4488325_1280.jpg
+
+
+⚠️ Common Mistakes to Avoid
+	• Wrong import path (from screens/, use '../components/pet_card.dart') 
+• Missing Expanded widgets (cards do not share the row width equally) 
+• Using BorderRadius.circular instead of BorderRadius.vertical (rounds all four corners) 
+• Returning MaterialApp from PetsScreen instead of Scaffold
+ • Images not loading on the KKU network: the firewall may block requests without a browser User-Agent; pass headers: {'User-Agent': 'Mozilla/5.0'} to Image.network
+	Submission Requirements
+1. Flutter project <your-name>_widgets_exercises with: main_pet_gallery.dart, screens/pets_screen.dart, components/pet_card.dart
+2. Screenshot showing IDE (with the lib folder tree visible), code AND app output: <last-4-digits>-pet-gallery.png (e.g., 5829-pet-gallery.png)
+3. Create the folder lab3 inside outputs and place the screenshot in outputs/lab3
+4. Commit and push to your GitHub repository
+Requirement
+	Points
+	App runs without errors, all 4 images load, debug banner removed
+	1
+	Files in lib/screens and lib/components with correct relative imports
+	1
+	PetCard: positional parameters, image above name, ClipRRect top corners, pink label with bottom corners, text styling
+	2
+	PetsScreen: Scaffold with your-name AppBar title, 2 Rows × 2 Expanded PetCards, correct alignments
+	1
+	
+
+
+
+Problem 2 (Homework): Custom Font Display (2 points)
+Create a reusable text widget that displays your name in your native language with a custom Google Font and configurable styling parameters.
+Project Structure
+<your-name>_widgets_exercises/
+├── fonts/                          # At the project root, NOT inside lib/
+│   ├── YourFont-Regular.ttf
+│   └── YourFont-Bold.ttf           # (or other weights)
+├── pubspec.yaml
+└── lib/
+   ├── main_custom_font.dart       # Entry point
+   └── components/
+       └── custom_font.dart        # Reusable text widget
+Requirements
+Font setup
+1. Download a font that supports your native language from Google Fonts (for Thai, e.g., Sarabun, Kanit or Prompt)
+2. Put the .ttf files in the fonts/ folder at the project root
+3. Register the font under flutter: → fonts: in pubspec.yaml with a family: name and the asset paths, then run flutter pub get
+CustomFont widget (lib/components/custom_font.dart)
+4. Create a StatelessWidget class named CustomFont with a const constructor that takes super.key
+5. One required named parameter: text (String)
+6. Optional named parameters: fontFamily (String?, nullable, no default), fontSize (double, default 24.0), fontWeight (FontWeight, default FontWeight.normal)
+7. Margin around the whole component (recommended 20.0 or more)
+8. Background color of your choice and rounded corners (recommended radius 12.0–16.0)
+9. Padding between the text and the edge of the background (recommended 16.0 or more)
+10. Text centered, styled with the fontFamily, fontSize and fontWeight parameters, in a color that contrasts with the background
+Entry point (lib/main_custom_font.dart)
+11. Import CustomFont with a relative path from the main file
+12. MaterialApp with the Debug banner removed, and a Scaffold with an AppBar and a screen background color
+13. Center the CustomFont widget on the screen and pass: text = your full name in your native language, fontFamily = the family: name from pubspec.yaml, fontSize between 28.0 and 36.0, a bold or other non-default weight
+14. Use const constructors where possible
+15. Write comments about the widget and your name and date when the code is completed
+Widget/Property
+	Purpose
+	Container
+	Margin, padding and decoration in one widget
+	BoxDecoration
+	Background color and rounded corners
+	EdgeInsets
+	Margin and padding values
+	TextStyle
+	fontFamily, fontSize, fontWeight and color of the text
+	
+
+⚠️ Common Mistakes to Avoid
+	• fontFamily in code does not match the family: value in pubspec.yaml (Flutter silently falls back to the default font)
+ • Wrong indentation in pubspec.yaml (YAML uses spaces, not tabs)
+ • Forgetting flutter pub get after editing pubspec.yaml 
+• Using Container's color together with decoration (causes an error) • Confusing margin (outside) with padding (inside)
+ • Poor color contrast between text and background
+	Testing Your Implementation: compare your screen with the default font by temporarily removing fontFamily. If the two look the same, the font is not set up correctly.
+Submission Requirements
+1. Dart source files: main_custom_font.dart and components/custom_font.dart, the fonts/ folder, and the updated pubspec.yaml
+2. Screenshot showing IDE with code AND app output: <last-4-digits>-custom-font.png (e.g., 5829-custom-font.png)
+3. Place the screenshot in outputs/lab3
+4. Commit and push to your GitHub repository (make sure the fonts/ folder is included)
+Requirement
+	Points
+	Font files in fonts/ at the project root, correct pubspec.yaml configuration
+	0.5
+	CustomFont parameters: required text, optional fontFamily/fontSize/fontWeight with correct types and defaults
+	0.5
+	Styling: margin, padding, background color, rounded corners, good contrast
+	0.5
+	App runs without errors and shows your name in your native language in the custom font, debug banner removed
+	0.5
+	Problem 3 (Homework): Data Model (1.5 points)
+Rebuild the pet gallery from Problem 1 so that each card receives one PetModel object instead of separate values. A Dart model class with final fields plays the same role as a Python @dataclass with default values.
+Project Structure
+lib/
+├── main_pet_model_gallery.dart        # Entry point
+├── models/
+│   └── pet_model.dart                 # Data model class
+├── components/
+│   └── pet_card_with_model.dart       # Card that takes a PetModel
+└── screens/
+   └── pets_gallery_screen.dart       # Gallery screen
+Requirements
+PetModel (lib/models/pet_model.dart)
+1. Create a class PetModel with 4 final fields: name (String), imageUrl (String), backgroundColor (Color, default Colors.pinkAccent), textColor (Color, default Colors.white)
+2. Use a const constructor with named parameters: name and imageUrl are required; backgroundColor and textColor are optional with the defaults above (named, so a caller can pass textColor without backgroundColor)
+PetCardWithModel (lib/components/pet_card_with_model.dart)
+3. Create a StatelessWidget named PetCardWithModel with constructor const PetCardWithModel({super.key, required this.pet}) and field final PetModel pet
+4. Image: 120×120 px from pet.imageUrl, fit: BoxFit.cover, rounded top corners with radius 12 using ClipRRect
+5. Name label below the image: width 120, background from pet.backgroundColor, text color from pet.textColor, centered, 8 px vertical padding
+PetsGalleryScreen (lib/screens/pets_gallery_screen.dart)
+6. Create a StatelessWidget named PetsGalleryScreen that returns a Scaffold (NOT MaterialApp) with AppBar title "Pet Gallery"
+7. Body: Column with 2 Rows (2×2 grid) and a SizedBox between the two Rows
+8. Each Row: mainAxisAlignment: MainAxisAlignment.spaceEvenly; wrap each PetCardWithModel in Expanded
+9. Create 4 PetModel instances with these arguments (choose your own colors):
+   * Bird: name, imageUrl only (both defaults)
+   * Dog: name, imageUrl, backgroundColor
+   * Cat: name, imageUrl, textColor
+   * Rabbit: name, imageUrl, backgroundColor, textColor
+Entry point (lib/main_pet_model_gallery.dart)
+10. main() runs a MaterialApp with debugShowCheckedModeBanner: false and home: const PetsGalleryScreen()
+11. Use const constructors where possible
+12. Write comments about the widget and your name and date when the code is completed
+
+
+
+
+⚠️ Common Mistakes to Avoid
+	• Using optional positional parameters [ ] for the colors (then Cat cannot pass textColor without backgroundColor)
+ • Forgetting to import pet_model.dart in both the card and the screen 
+• Hardcoding Colors.pinkAccent in the card instead of reading pet.backgroundColor
+ • Returning MaterialApp from PetsGalleryScreen
+	Submission Requirements
+1. Dart source files: main_pet_model_gallery.dart, models/pet_model.dart, components/pet_card_with_model.dart, screens/pets_gallery_screen.dart
+2. Screenshot showing IDE (with the lib folder tree visible), code AND app output: <last-4-digits>-pet-model-gallery.png (e.g., 5829-pet-model-gallery.png)
+3. Place the screenshot in outputs/lab3
+4. Commit and push to your GitHub repository
+Requirement
+	Points
+	PetModel in models/: 4 final fields with correct types, named constructor, correct default colors
+	0.5
+	PetCardWithModel in components/: takes a PetModel; 120×120 image with ClipRRect; label colors read from the model
+	0.5
+	PetsGalleryScreen in screens/: Scaffold, 2×2 grid with Row, Expanded and SizedBox, 4 PetModel instances with the specified arguments
+	0.5
+	
+
+
+
+
+
+Part B: AI Help Note and Commit History (1.5 points)
+You may use AI tools for the homework (Problems 2 and 3), but write the code yourself first. Follow these steps:
+1. Try first. Write your own solution and commit it, even if it is incomplete or has errors. Commit message: P2: my attempt (or P3: my attempt).
+2. Then ask. If you are stuck, or want to check your solution, use AI as a tutor: ask for hints, explanations or a code review, not the full solution. Example prompt: "Here is my code for [task]. Don't rewrite it. Point out what is wrong and give me a hint."
+3. Commit again. Commit the improved version separately: P2: after AI review (or P3: after AI review).
+4. Add the AI Help Note below at the top of main_custom_font.dart and main_pet_model_gallery.dart.
+// ============================================
+// AI HELP NOTE
+// Used AI? [Yes / No]
+// Where I got stuck / what I wanted to check:
+// What I asked the AI:
+// What I learned or changed:
+// ============================================
+If you did not use AI, answer No and use the remaining lines to explain how you solved and tested the problem.
+Requirement
+	Points
+	Commit history: a "my attempt" commit before the AI-assisted commit (or your own-work commits if no AI was used)
+	0.5
+	Where I got stuck and what I asked the AI (or, without AI, how I solved the problem)
+	0.5
+	What I learned or changed, in my own words
+	0.5
+	Final Submission Summary
+Problem
+	Code Files
+	Screenshot (in outputs/lab3)
+	1
+	main_pet_gallery.dart, screens/pets_screen.dart, components/pet_card.dart
+	XXXX-pet-gallery.png
+	2
+	main_custom_font.dart, components/custom_font.dart, fonts/, pubspec.yaml
+	XXXX-custom-font.png
+	3
+	main_pet_model_gallery.dart, models/pet_model.dart, components/pet_card_with_model.dart, screens/pets_gallery_screen.dart
+	XXXX-pet-model-gallery.png
+	Submit your GitHub repository link: https://github.com/yourusername/yourname-XXXX-flutter-labs
+Good luck! Remember: Understanding is more important than just getting it to work.
